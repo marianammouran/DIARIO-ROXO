@@ -1,0 +1,25 @@
+.pagina-404 {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 30px;
+}
+
+.folha-404 {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 50px 60px;
+    background:
+        repeating-linear-gradient(to bottom, transparent 0, transparent 35px, var(--linha) 35px, var(--linha) 36px),
+        var(--papel);
+    box-shadow: var(--sombra);
+    border-radius: 6px;
+    transform: rotate(-1deg);
+    max-width: 520px;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 92% 97%, 84% 100%, 75% 97%, 66% 100%, 58% 97%, 50% 100%, 42% 97%, 33% 100%, 25% 97%, 16% 100%, 8% 97%, 0 100%);
+}
+
+.folha-404 h1 { font-size: 6rem; color: var(--roxo); }

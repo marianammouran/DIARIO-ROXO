@@ -1,0 +1,48 @@
+.barra-acoes { display: flex; justify-content: flex-end; margin-bottom: 18px; }
+
+.lista-albuns { display: flex; flex-direction: column; gap: 24px; }
+
+.album {
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+.capa-album {
+    background: #fff;
+    padding: 10px 10px 30px;
+    box-shadow: var(--sombra-leve);
+    transform: rotate(-1.5deg);
+}
+
+.capa-album img { aspect-ratio: 1; object-fit: cover; width: 100%; }
+
+.topo-album { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
+.topo-album h2 { font-size: 1.8rem; margin-top: 6px; }
+
+.descricao-album { margin: 10px 0 6px; color: var(--tinta-suave); }
+
+.faixas { list-style: none; margin-top: 12px; columns: 2; column-gap: 30px; }
+
+.faixas li {
+    display: grid;
+    grid-template-columns: 28px 1fr auto auto;
+    gap: 10px;
+    align-items: baseline;
+    padding: 7px 0;
+    border-bottom: 1px dashed var(--linha);
+    break-inside: avoid;
+    font-size: .95rem;
+}
+
+.faixas .numero { color: var(--tinta-suave); font-variant-numeric: tabular-nums; }
+.faixas a { color: var(--tinta); font-weight: 500; }
+.faixas a:hover { color: var(--roxo); }
+.faixas .texto-fraco { font-size: .8rem; }
+
+@media (max-width: 900px) {
+    .album { grid-template-columns: 1fr; }
+    .capa-album { max-width: 200px; }
+    .faixas { columns: 1; }
+}

@@ -1,0 +1,119 @@
+.capa-diario {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    align-items: end;
+    gap: 20px;
+    padding: 40px 0 0 56px;
+    border-radius: var(--raio);
+    background:
+        repeating-linear-gradient(to bottom, transparent 0, transparent 35px, var(--linha) 35px, var(--linha) 36px),
+        var(--papel);
+    border: 1px solid var(--linha);
+    box-shadow: var(--sombra);
+    overflow: hidden;
+}
+
+/* margem do caderno */
+.capa-diario::before {
+    content: "";
+    position: absolute;
+    left: 34px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--rosa);
+    opacity: .45;
+}
+
+.texto-capa { align-self: center; padding: 10px 0 40px; display: flex; flex-direction: column; gap: 14px; }
+.texto-capa h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); max-width: 560px; }
+.texto-capa > p { color: var(--tinta-suave); max-width: 560px; }
+
+.numeros-capa { display: flex; gap: 30px; margin-top: 6px; }
+.numeros-capa div { display: flex; flex-direction: column; }
+.numeros-capa strong { font-family: var(--fonte-titulo); font-size: 2rem; color: var(--roxo); line-height: 1; }
+.numeros-capa span { font-size: .85rem; color: var(--tinta-suave); }
+
+.botoes-capa { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+
+.foto-capa { position: relative; display: flex; justify-content: center; }
+.foto-capa img { width: min(330px, 100%); }
+.foto-capa .fita {
+    position: absolute;
+    top: 30px;
+    right: 22%;
+    width: 110px;
+    height: 30px;
+    background: rgba(228, 141, 180, .45);
+    transform: rotate(14deg);
+    z-index: 1;
+}
+
+.pagina-dia {
+    display: grid;
+    grid-template-columns: 120px 1fr auto;
+    align-items: center;
+    gap: 22px;
+    color: inherit;
+}
+
+.pagina-dia img { width: 120px; height: 120px; border-radius: 12px; object-fit: cover; }
+.pagina-dia h3 { font-size: 1.6rem; margin: 6px 0 2px; }
+.pagina-dia .seta {
+    width: 44px; height: 44px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--lilas); color: var(--roxo);
+}
+
+.grade-albuns-home {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 22px;
+}
+
+.album-home {
+    background: var(--papel);
+    padding: 12px 12px 16px;
+    border-radius: 6px;
+    box-shadow: var(--sombra-leve);
+    color: inherit;
+    transition: transform .2s;
+}
+
+.album-home:nth-child(odd) { transform: rotate(-1.2deg); }
+.album-home:nth-child(even) { transform: rotate(1deg); }
+.album-home:hover { transform: rotate(0) translateY(-4px); }
+.album-home img { aspect-ratio: 1; object-fit: cover; border-radius: 3px; margin-bottom: 10px; }
+.album-home h3 { font-size: 1.1rem; }
+.album-home p { font-size: .85rem; color: var(--tinta-suave); }
+
+.grade-bilhetes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 18px;
+}
+
+.bilhete {
+    background: #fff6c9;
+    padding: 18px;
+    border-radius: 4px;
+    box-shadow: var(--sombra-leve);
+    color: var(--tinta);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.bilhete:nth-child(3n+2) { background: var(--rosa-claro); transform: rotate(1deg); }
+.bilhete:nth-child(3n) { background: var(--lilas); transform: rotate(-1deg); }
+.bilhete p { font-family: var(--fonte-mao); font-size: 1.35rem; line-height: 1.25; }
+.bilhete span { font-size: .8rem; color: var(--tinta-suave); }
+
+@media (max-width: 900px) {
+    .capa-diario { grid-template-columns: 1fr; padding: 30px 20px 0 50px; }
+    .foto-capa img { width: 220px; }
+    .pagina-dia { grid-template-columns: 80px 1fr; }
+    .pagina-dia img { width: 80px; height: 80px; }
+    .pagina-dia .seta { display: none; }
+}

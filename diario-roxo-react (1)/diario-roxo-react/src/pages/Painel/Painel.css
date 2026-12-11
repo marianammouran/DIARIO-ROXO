@@ -1,0 +1,42 @@
+.aviso-sugestoes {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    border-radius: 14px;
+    background: var(--rosa-claro);
+    color: var(--tinta);
+    margin-bottom: 20px;
+    border: 1px dashed var(--rosa);
+}
+
+.aviso-sugestoes i { color: var(--rosa); }
+.aviso-sugestoes span { margin-left: auto; font-weight: 600; color: var(--roxo); }
+
+.grade-numeros {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+.numero { display: flex; flex-direction: column; gap: 4px; color: var(--tinta); }
+.numero i {
+    width: 42px; height: 42px; border-radius: 12px;
+    display: grid; place-items: center;
+    background: var(--lilas); color: var(--roxo);
+    margin-bottom: 6px;
+}
+.numero strong { font-family: var(--fonte-titulo); font-size: 2.2rem; line-height: 1; color: var(--roxo-escuro); }
+.numero span { color: var(--tinta-suave); font-size: .9rem; }
+
+.lista-pendencias { list-style: none; margin-top: 14px; }
+.lista-pendencias li {
+    display: grid;
+    grid-template-columns: 1fr 180px auto;
+    gap: 12px;
+    align-items: center;
+    padding: 10px 0;
+    border-top: 1px dashed var(--linha);
+}
+.lista-pendencias a { font-weight: 600; color: var(--tinta); }
+.lista-pendencias .etiqueta { margin-left: 6px; }

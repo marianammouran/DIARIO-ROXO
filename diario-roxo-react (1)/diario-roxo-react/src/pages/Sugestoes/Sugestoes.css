@@ -1,0 +1,14 @@
+.abas-status { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+
+.abas-status button {
+    padding: 9px 18px;
+    border-radius: 999px;
+    background: var(--papel);
+    border: 1px solid var(--linha);
+    color: var(--tinta-suave);
+    font-weight: 500;
+}
+
+.abas-status button.selecionado { background: var(--roxo); border-color: var(--roxo); color: #fff; }
+
+.linha-extra { display: block; color: var(--tinta-suave); margin-top: 2px; }

@@ -1,0 +1,2318 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-12-07T17:30:00.000Z",
+  "__export_source": "insomnia.desktop.app:v8.6.1",
+  "resources": [
+    {
+      "_id": "wrk_diarioroxo",
+      "_type": "workspace",
+      "parentId": null,
+      "name": "Diário Roxo! API",
+      "scope": "collection",
+      "description": "Testes da API do Diário Roxo! Rode a API (dotnet run, porta 5180) e execute as pastas em ordem, de cima para baixo, com o banco recém-criado."
+    },
+    {
+      "_id": "env_diarioroxo",
+      "_type": "environment",
+      "parentId": "wrk_diarioroxo",
+      "name": "Base Environment",
+      "data": {
+        "base_url": "http://localhost:5180/api",
+        "token_admin": "{% response 'body', 'req_login_admin', 'b64::JC50b2tlbg==::46b', 'when-expired', 3600 %}",
+        "token_usuario": "{% response 'body', 'req_login_usuario', 'b64::JC50b2tlbg==::46b', 'when-expired', 3600 %}",
+        "id_usuario_comum": 2,
+        "id_musica_teste": 30,
+        "id_musica_sugestao": 32,
+        "id_album_teste": 5,
+        "id_genero_teste": 5,
+        "id_comentario": 1,
+        "id_sugestao_aprovar": 1,
+        "id_sugestao_recusar": 2,
+        "id_sugestao_cancelar": 3
+      },
+      "dataPropertyOrder": {
+        "&": [
+          "base_url",
+          "token_admin",
+          "token_usuario",
+          "id_usuario_comum",
+          "id_musica_teste",
+          "id_musica_sugestao",
+          "id_album_teste",
+          "id_genero_teste",
+          "id_comentario",
+          "id_sugestao_aprovar",
+          "id_sugestao_recusar",
+          "id_sugestao_cancelar"
+        ]
+      }
+    },
+    {
+      "_id": "f1",
+      "_type": "request_group",
+      "parentId": "wrk_diarioroxo",
+      "name": "1. Login e cadastro",
+      "description": "",
+      "metaSortKey": -999
+    },
+    {
+      "_id": "req_login_admin",
+      "_type": "request",
+      "parentId": "f1",
+      "name": "Login ADMINISTRADOR (200)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/Login",
+      "description": "Rode primeiro. O token vai sozinho para token_admin.",
+      "metaSortKey": -998,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"email\": \"admin@diarioroxo.com\",\n  \"senha\": \"DiarioRoxo@2026\"\n}"
+      },
+      "authentication": {},
+      "parameters": []
+    },
+    {
+      "_id": "r_login_errado",
+      "_type": "request",
+      "parentId": "f1",
+      "name": "Login senha errada (401)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/Login",
+      "description": "",
+      "metaSortKey": -997,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"email\": \"admin@diarioroxo.com\",\n  \"senha\": \"errada123\"\n}"
+      },
+      "authentication": {},
+      "parameters": []
+    },
+    {
+      "_id": "r_login_vazio",
+      "_type": "request",
+      "parentId": "f1",
+      "name": "Login sem dados (400)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/Login",
+      "description": "",
+      "metaSortKey": -996,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"email\": \"\",\n  \"senha\": \"\"\n}"
+      },
+      "authentication": {},
+      "parameters": []
+    },
+    {
+      "_id": "r_cadastro",
+      "_type": "request",
+      "parentId": "f1",
+      "name": "Cadastro público - fã (201)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/Usuario",
+      "description": "Sempre cria TipoUsuario = Usuario. Banco recém-criado: ID 2. Rodar de novo dá 409.",
+      "metaSortKey": -995,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Fã Roxa\",\n  \"email\": \"fa@diarioroxo.com\",\n  \"senha\": \"Teste@2026\"\n}"
+      },
+      "authentication": {},
+      "parameters": []
+    },
+    {
+      "_id": "r_cadastro_admin",
+      "_type": "request",
+      "parentId": "f1",
+      "name": "Cadastro público tentando ser Admin (403)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/Usuario",
+      "description": "",
+      "metaSortKey": -994,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Espertinho\",\n  \"email\": \"esperto@diarioroxo.com\",\n  \"senha\": \"Teste@2026\",\n  \"tipoUsuario\": \"Admin\"\n}"
+      },
+      "authentication": {},
+      "parameters": []
+    },
+    {
+      "_id": "r_cadastro_curta",
+      "_type": "request",
+      "parentId": "f1",
+      "name": "Cadastro com senha curta (400)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/Usuario",
+      "description": "",
+      "metaSortKey": -993,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Teste\",\n  \"email\": \"teste@diarioroxo.com\",\n  \"senha\": \"123\"\n}"
+      },
+      "authentication": {},
+      "parameters": []
+    },
+    {
+      "_id": "r_cadastro_dup",
+      "_type": "request",
+      "parentId": "f1",
+      "name": "Cadastro com e-mail repetido (409)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/Usuario",
+      "description": "",
+      "metaSortKey": -992,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Repetido\",\n  \"email\": \"admin@diarioroxo.com\",\n  \"senha\": \"Teste@2026\"\n}"
+      },
+      "authentication": {},
+      "parameters": []
+    },
+    {
+      "_id": "req_login_usuario",
+      "_type": "request",
+      "parentId": "f1",
+      "name": "Login FÃ / usuário comum (200)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/Login",
+      "description": "O token vai sozinho para token_usuario.",
+      "metaSortKey": -991,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"email\": \"fa@diarioroxo.com\",\n  \"senha\": \"Teste@2026\"\n}"
+      },
+      "authentication": {},
+      "parameters": []
+    },
+    {
+      "_id": "r_perfil",
+      "_type": "request",
+      "parentId": "f1",
+      "name": "Meu perfil - fã (200)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/Usuario/perfil",
+      "description": "",
+      "metaSortKey": -990,
+      "headers": [],
+      "body": {},
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_usuario }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_perfil_sem",
+      "_type": "request",
+      "parentId": "f1",
+      "name": "Perfil sem token (401)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/Usuario/perfil",
+      "description": "",
+      "metaSortKey": -989,
+      "headers": [],
+      "body": {},
+      "authentication": {},
+      "parameters": []
+    },
+    {
+      "_id": "f2",
+      "_type": "request_group",
+      "parentId": "wrk_diarioroxo",
+      "name": "2. Músicas - consultas (público)",
+      "description": "",
+      "metaSortKey": -988
+    },
+    {
+      "_id": "r_m_lista",
+      "_type": "request",
+      "parentId": "f2",
+      "name": "Listar músicas (200)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/Musica",
+      "description": "",
+      "metaSortKey": -987,
+      "headers": [],
+      "body": {},
+      "authentication": {},
+      "parameters": []
+    },
+    {
+      "_id": "r_m_pag",
+      "_type": "request",
+      "parentId": "f2",
+      "name": "Página 2 com 10 itens (200)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/Musica?pagina=2&tamanhoPagina=10",
+      "description": "",
+      "metaSortKey": -986,
+      "headers": [],
+      "body": {},
+      "authentication": {},
+      "parameters": []
+    },
+    {
+      "_id": "r_m_busca",
+      "_type": "request",
+      "parentId": "f2",
+      "name": "Buscar 'vampire' no título ou álbum (200)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/Musica?busca=vampire",
+      "description": "",
+      "metaSortKey": -985,
+      "headers": [],
+      "body": {},
+      "authentication": {},
+      "parameters": []
+    },
+    {
+      "_id": "r_m_album_nome",
+      "_type": "request",
+      "parentId": "f2",
+      "name": "Buscar pelo nome do álbum 'GUTS' (200)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/Musica?album=GUTS",
+      "description": "",
+      "metaSortKey": -984,
+      "headers": [],
+      "body": {},
+      "authentication": {},
+      "parameters": []
+    },
+    {
+      "_id": "r_m_album",
+      "_type": "request",
+      "parentId": "f2",
+      "name": "Músicas do álbum 1 - SOUR (200)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/Musica?idAlbum=1",
+      "description": "",
+      "metaSortKey": -983,
+      "headers": [],
+      "body": {},
+      "authentication": {},
+      "parameters": []
+    },
+    {
+      "_id": "r_m_genero",
+      "_type": "request",
+      "parentId": "f2",
+      "name": "Músicas do gênero 3 - Pop Punk (200)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/Musica?idGenero=3",
+      "description": "",
+      "metaSortKey": -982,
+      "headers": [],
+      "body": {},
+      "authentication": {},
+      "parameters": []
+    },
+    {
+      "_id": "r_m_id",
+      "_type": "request",
+      "parentId": "f2",
+      "name": "Detalhes da música 3 - drivers license (200)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/Musica/3",
+      "description": "",
+      "metaSortKey": -981,
+      "headers": [],
+      "body": {},
+      "authentication": {},
+      "parameters": []
+    },
+    {
+      "_id": "r_m_404",
+      "_type": "request",
+      "parentId": "f2",
+      "name": "Música inexistente (404)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/Musica/9999",
+      "description": "",
+      "metaSortKey": -980,
+      "headers": [],
+      "body": {},
+      "authentication": {},
+      "parameters": []
+    },
+    {
+      "_id": "r_m_pinv",
+      "_type": "request",
+      "parentId": "f2",
+      "name": "Paginação inválida (400)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/Musica?pagina=0",
+      "description": "",
+      "metaSortKey": -979,
+      "headers": [],
+      "body": {},
+      "authentication": {},
+      "parameters": []
+    },
+    {
+      "_id": "f3",
+      "_type": "request_group",
+      "parentId": "wrk_diarioroxo",
+      "name": "3. Músicas - cadastro (somente admin)",
+      "description": "",
+      "metaSortKey": -978
+    },
+    {
+      "_id": "r_m_post",
+      "_type": "request",
+      "parentId": "f3",
+      "name": "Cadastrar música (201)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/Musica",
+      "description": "Banco recém-criado: recebe o ID 30 (id_musica_teste).",
+      "metaSortKey": -977,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"titulo\": \"Música de Teste\",\n  \"idAlbum\": 1,\n  \"idGenero\": 1,\n  \"numeroFaixa\": 99,\n  \"dataLancamento\": \"2021-05-21\",\n  \"duracao\": 200,\n  \"imagemCapa\": null,\n  \"descricao\": \"Criada pelo Insomnia.\",\n  \"inicioRefrao\": null,\n  \"linkLetra\": null\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_admin }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_m_dup",
+      "_type": "request",
+      "parentId": "f3",
+      "name": "Música repetida no mesmo álbum (409)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/Musica",
+      "description": "",
+      "metaSortKey": -976,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"titulo\": \"Música de Teste\",\n  \"idAlbum\": 1,\n  \"idGenero\": 1,\n  \"numeroFaixa\": 99,\n  \"dataLancamento\": \"2021-05-21\",\n  \"duracao\": 200,\n  \"imagemCapa\": null,\n  \"descricao\": \"Criada pelo Insomnia.\",\n  \"inicioRefrao\": null,\n  \"linkLetra\": null\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_admin }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_m_sem_titulo",
+      "_type": "request",
+      "parentId": "f3",
+      "name": "Música sem título (400)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/Musica",
+      "description": "",
+      "metaSortKey": -975,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"titulo\": \"\",\n  \"idAlbum\": 1,\n  \"idGenero\": 1,\n  \"numeroFaixa\": 99,\n  \"dataLancamento\": \"2021-05-21\",\n  \"duracao\": 200,\n  \"imagemCapa\": null,\n  \"descricao\": \"Criada pelo Insomnia.\",\n  \"inicioRefrao\": null,\n  \"linkLetra\": null\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_admin }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_m_duracao",
+      "_type": "request",
+      "parentId": "f3",
+      "name": "Duração inválida (400)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/Musica",
+      "description": "",
+      "metaSortKey": -974,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"titulo\": \"Outra\",\n  \"idAlbum\": 1,\n  \"idGenero\": 1,\n  \"numeroFaixa\": 98,\n  \"dataLancamento\": \"2021-05-21\",\n  \"duracao\": 0,\n  \"imagemCapa\": null,\n  \"descricao\": \"Criada pelo Insomnia.\",\n  \"inicioRefrao\": null,\n  \"linkLetra\": null\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_admin }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_m_album_inex",
+      "_type": "request",
+      "parentId": "f3",
+      "name": "Álbum inexistente (400)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/Musica",
+      "description": "",
+      "metaSortKey": -973,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"titulo\": \"Outra\",\n  \"idAlbum\": 999,\n  \"idGenero\": 1,\n  \"numeroFaixa\": 99,\n  \"dataLancamento\": \"2021-05-21\",\n  \"duracao\": 200,\n  \"imagemCapa\": null,\n  \"descricao\": \"Criada pelo Insomnia.\",\n  \"inicioRefrao\": null,\n  \"linkLetra\": null\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_admin }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_m_genero_inex",
+      "_type": "request",
+      "parentId": "f3",
+      "name": "Gênero inexistente (400)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/Musica",
+      "description": "",
+      "metaSortKey": -972,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"titulo\": \"Outra\",\n  \"idAlbum\": 1,\n  \"idGenero\": 999,\n  \"numeroFaixa\": 99,\n  \"dataLancamento\": \"2021-05-21\",\n  \"duracao\": 200,\n  \"imagemCapa\": null,\n  \"descricao\": \"Criada pelo Insomnia.\",\n  \"inicioRefrao\": null,\n  \"linkLetra\": null\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_admin }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_m_sem_token",
+      "_type": "request",
+      "parentId": "f3",
+      "name": "Cadastrar sem token (401)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/Musica",
+      "description": "",
+      "metaSortKey": -971,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"titulo\": \"Música de Teste\",\n  \"idAlbum\": 1,\n  \"idGenero\": 1,\n  \"numeroFaixa\": 99,\n  \"dataLancamento\": \"2021-05-21\",\n  \"duracao\": 200,\n  \"imagemCapa\": null,\n  \"descricao\": \"Criada pelo Insomnia.\",\n  \"inicioRefrao\": null,\n  \"linkLetra\": null\n}"
+      },
+      "authentication": {},
+      "parameters": []
+    },
+    {
+      "_id": "r_m_fa",
+      "_type": "request",
+      "parentId": "f3",
+      "name": "Cadastrar como fã (403)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/Musica",
+      "description": "",
+      "metaSortKey": -970,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"titulo\": \"Música de Teste\",\n  \"idAlbum\": 1,\n  \"idGenero\": 1,\n  \"numeroFaixa\": 99,\n  \"dataLancamento\": \"2021-05-21\",\n  \"duracao\": 200,\n  \"imagemCapa\": null,\n  \"descricao\": \"Criada pelo Insomnia.\",\n  \"inicioRefrao\": null,\n  \"linkLetra\": null\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_usuario }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_m_put",
+      "_type": "request",
+      "parentId": "f3",
+      "name": "Atualizar a música de teste (204)",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/Musica/{{ _.id_musica_teste }}",
+      "description": "",
+      "metaSortKey": -969,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"titulo\": \"Música de Teste (editada)\",\n  \"idAlbum\": 1,\n  \"idGenero\": 2,\n  \"numeroFaixa\": 99,\n  \"dataLancamento\": \"2021-05-21\",\n  \"duracao\": 215,\n  \"imagemCapa\": null,\n  \"descricao\": \"Criada pelo Insomnia.\",\n  \"inicioRefrao\": null,\n  \"linkLetra\": null\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_admin }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_m_put_fa",
+      "_type": "request",
+      "parentId": "f3",
+      "name": "Atualizar como fã (403)",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/Musica/1",
+      "description": "",
+      "metaSortKey": -968,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"titulo\": \"Música de Teste\",\n  \"idAlbum\": 1,\n  \"idGenero\": 1,\n  \"numeroFaixa\": 99,\n  \"dataLancamento\": \"2021-05-21\",\n  \"duracao\": 200,\n  \"imagemCapa\": null,\n  \"descricao\": \"Criada pelo Insomnia.\",\n  \"inicioRefrao\": null,\n  \"linkLetra\": null\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_usuario }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_m_put404",
+      "_type": "request",
+      "parentId": "f3",
+      "name": "Atualizar inexistente (404)",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/Musica/9999",
+      "description": "",
+      "metaSortKey": -967,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"titulo\": \"Música de Teste\",\n  \"idAlbum\": 1,\n  \"idGenero\": 1,\n  \"numeroFaixa\": 99,\n  \"dataLancamento\": \"2021-05-21\",\n  \"duracao\": 200,\n  \"imagemCapa\": null,\n  \"descricao\": \"Criada pelo Insomnia.\",\n  \"inicioRefrao\": null,\n  \"linkLetra\": null\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_admin }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_m_del_fa",
+      "_type": "request",
+      "parentId": "f3",
+      "name": "Excluir como fã (403)",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/Musica/1",
+      "description": "",
+      "metaSortKey": -966,
+      "headers": [],
+      "body": {},
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_usuario }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_m_del",
+      "_type": "request",
+      "parentId": "f3",
+      "name": "Excluir a música de teste (204)",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/Musica/{{ _.id_musica_teste }}",
+      "description": "",
+      "metaSortKey": -965,
+      "headers": [],
+      "body": {},
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_admin }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_m_del404",
+      "_type": "request",
+      "parentId": "f3",
+      "name": "Excluir de novo (404)",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/Musica/{{ _.id_musica_teste }}",
+      "description": "",
+      "metaSortKey": -964,
+      "headers": [],
+      "body": {},
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_admin }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "f4",
+      "_type": "request_group",
+      "parentId": "wrk_diarioroxo",
+      "name": "4. Refrão e letra",
+      "description": "O início do refrão fica em segundos (ex.: 60 = 1:00). A letra NÃO fica no banco: só o link para um site licenciado.",
+      "metaSortKey": -963
+    },
+    {
+      "_id": "r_rf_ok",
+      "_type": "request",
+      "parentId": "f4",
+      "name": "Definir início do refrão e link da letra (204)",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/Musica/3",
+      "description": "60 e o link são só para testar. Para valer, confira o segundo exato na música e use o link de um site de letras licenciado.",
+      "metaSortKey": -962,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"titulo\": \"drivers license\",\n  \"idAlbum\": 1,\n  \"idGenero\": 4,\n  \"numeroFaixa\": 3,\n  \"dataLancamento\": \"2021-05-21\",\n  \"duracao\": 242,\n  \"imagemCapa\": null,\n  \"descricao\": \"Single de estreia como artista principal, lançado em janeiro de 2021.\",\n  \"inicioRefrao\": 60,\n  \"linkLetra\": \"https://www.exemplo.com/letra\"\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_admin }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_rf_ver",
+      "_type": "request",
+      "parentId": "f4",
+      "name": "Ver a música com inicioRefrao e linkLetra (200)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/Musica/3",
+      "description": "",
+      "metaSortKey": -961,
+      "headers": [],
+      "body": {},
+      "authentication": {},
+      "parameters": []
+    },
+    {
+      "_id": "r_rf_maior",
+      "_type": "request",
+      "parentId": "f4",
+      "name": "Refrão depois do fim da música (400)",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/Musica/3",
+      "description": "",
+      "metaSortKey": -960,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"titulo\": \"drivers license\",\n  \"idAlbum\": 1,\n  \"idGenero\": 4,\n  \"numeroFaixa\": 3,\n  \"dataLancamento\": \"2021-05-21\",\n  \"duracao\": 242,\n  \"imagemCapa\": null,\n  \"descricao\": \"Single de estreia como artista principal, lançado em janeiro de 2021.\",\n  \"inicioRefrao\": 500,\n  \"linkLetra\": null\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_admin }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_rf_link",
+      "_type": "request",
+      "parentId": "f4",
+      "name": "Link da letra inválido (400)",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/Musica/3",
+      "description": "",
+      "metaSortKey": -959,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"titulo\": \"drivers license\",\n  \"idAlbum\": 1,\n  \"idGenero\": 4,\n  \"numeroFaixa\": 3,\n  \"dataLancamento\": \"2021-05-21\",\n  \"duracao\": 242,\n  \"imagemCapa\": null,\n  \"descricao\": \"Single de estreia como artista principal, lançado em janeiro de 2021.\",\n  \"inicioRefrao\": null,\n  \"linkLetra\": \"letra.com\"\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_admin }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_rf_limpar",
+      "_type": "request",
+      "parentId": "f4",
+      "name": "Voltar refrão e link para vazio (204)",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/Musica/3",
+      "description": "Deixa a música como estava no banco.",
+      "metaSortKey": -958,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"titulo\": \"drivers license\",\n  \"idAlbum\": 1,\n  \"idGenero\": 4,\n  \"numeroFaixa\": 3,\n  \"dataLancamento\": \"2021-05-21\",\n  \"duracao\": 242,\n  \"imagemCapa\": null,\n  \"descricao\": \"Single de estreia como artista principal, lançado em janeiro de 2021.\",\n  \"inicioRefrao\": null,\n  \"linkLetra\": null\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_admin }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "f5",
+      "_type": "request_group",
+      "parentId": "wrk_diarioroxo",
+      "name": "5. Álbuns",
+      "description": "",
+      "metaSortKey": -957
+    },
+    {
+      "_id": "r_al_lista",
+      "_type": "request",
+      "parentId": "f5",
+      "name": "Listar álbuns com as faixas (200)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/Album",
+      "description": "",
+      "metaSortKey": -956,
+      "headers": [],
+      "body": {},
+      "authentication": {},
+      "parameters": []
+    },
+    {
+      "_id": "r_al_busca",
+      "_type": "request",
+      "parentId": "f5",
+      "name": "Buscar álbum 'guts' (200)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/Album?busca=guts",
+      "description": "",
+      "metaSortKey": -955,
+      "headers": [],
+      "body": {},
+      "authentication": {},
+      "parameters": []
+    },
+    {
+      "_id": "r_al_id",
+      "_type": "request",
+      "parentId": "f5",
+      "name": "Álbum 1 - SOUR (200)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/Album/1",
+      "description": "",
+      "metaSortKey": -954,
+      "headers": [],
+      "body": {},
+      "authentication": {},
+      "parameters": []
+    },
+    {
+      "_id": "r_al_404",
+      "_type": "request",
+      "parentId": "f5",
+      "name": "Álbum inexistente (404)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/Album/9999",
+      "description": "",
+      "metaSortKey": -953,
+      "headers": [],
+      "body": {},
+      "authentication": {},
+      "parameters": []
+    },
+    {
+      "_id": "r_al_post",
+      "_type": "request",
+      "parentId": "f5",
+      "name": "Cadastrar álbum (201)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/Album",
+      "description": "Banco recém-criado: ID 5 (id_album_teste).",
+      "metaSortKey": -952,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Álbum de Teste\",\n  \"dataLancamento\": \"2025-05-10\",\n  \"capa\": \"/img/capas/padrao.svg\",\n  \"descricao\": \"Criado pelo Insomnia.\",\n  \"tipoLancamento\": \"EP\"\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_admin }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_al_dup",
+      "_type": "request",
+      "parentId": "f5",
+      "name": "Álbum repetido (409)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/Album",
+      "description": "",
+      "metaSortKey": -951,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Álbum de Teste\",\n  \"dataLancamento\": \"2025-05-10\",\n  \"capa\": \"/img/capas/padrao.svg\",\n  \"descricao\": \"Criado pelo Insomnia.\",\n  \"tipoLancamento\": \"EP\"\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_admin }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_al_tipo",
+      "_type": "request",
+      "parentId": "f5",
+      "name": "Tipo de lançamento inválido (400)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/Album",
+      "description": "",
+      "metaSortKey": -950,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Outro\",\n  \"dataLancamento\": \"2025-05-10\",\n  \"capa\": \"/img/capas/padrao.svg\",\n  \"descricao\": \"Criado pelo Insomnia.\",\n  \"tipoLancamento\": \"Mixtape\"\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_admin }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_al_fa",
+      "_type": "request",
+      "parentId": "f5",
+      "name": "Cadastrar como fã (403)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/Album",
+      "description": "",
+      "metaSortKey": -949,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Álbum de Teste\",\n  \"dataLancamento\": \"2025-05-10\",\n  \"capa\": \"/img/capas/padrao.svg\",\n  \"descricao\": \"Criado pelo Insomnia.\",\n  \"tipoLancamento\": \"EP\"\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_usuario }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_al_put",
+      "_type": "request",
+      "parentId": "f5",
+      "name": "Atualizar o álbum de teste (204)",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/Album/{{ _.id_album_teste }}",
+      "description": "",
+      "metaSortKey": -948,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Álbum de Teste (editado)\",\n  \"dataLancamento\": \"2025-05-10\",\n  \"capa\": \"/img/capas/padrao.svg\",\n  \"descricao\": \"Criado pelo Insomnia.\",\n  \"tipoLancamento\": \"EP\"\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_admin }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_al_del_vinc",
+      "_type": "request",
+      "parentId": "f5",
+      "name": "Excluir álbum com músicas (409)",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/Album/1",
+      "description": "",
+      "metaSortKey": -947,
+      "headers": [],
+      "body": {},
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_admin }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_al_del",
+      "_type": "request",
+      "parentId": "f5",
+      "name": "Excluir o álbum de teste (204)",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/Album/{{ _.id_album_teste }}",
+      "description": "",
+      "metaSortKey": -946,
+      "headers": [],
+      "body": {},
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_admin }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "f6",
+      "_type": "request_group",
+      "parentId": "wrk_diarioroxo",
+      "name": "6. Gêneros",
+      "description": "",
+      "metaSortKey": -945
+    },
+    {
+      "_id": "r_g_lista",
+      "_type": "request",
+      "parentId": "f6",
+      "name": "Listar gêneros (200)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/Genero",
+      "description": "",
+      "metaSortKey": -944,
+      "headers": [],
+      "body": {},
+      "authentication": {},
+      "parameters": []
+    },
+    {
+      "_id": "r_g_id",
+      "_type": "request",
+      "parentId": "f6",
+      "name": "Gênero 1 (200)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/Genero/1",
+      "description": "",
+      "metaSortKey": -943,
+      "headers": [],
+      "body": {},
+      "authentication": {},
+      "parameters": []
+    },
+    {
+      "_id": "r_g_post",
+      "_type": "request",
+      "parentId": "f6",
+      "name": "Cadastrar gênero (201)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/Genero",
+      "description": "Banco recém-criado: ID 5 (id_genero_teste).",
+      "metaSortKey": -942,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Indie Pop\"\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_admin }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_g_dup",
+      "_type": "request",
+      "parentId": "f6",
+      "name": "Gênero repetido (409)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/Genero",
+      "description": "",
+      "metaSortKey": -941,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Pop\"\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_admin }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_g_vazio",
+      "_type": "request",
+      "parentId": "f6",
+      "name": "Gênero sem nome (400)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/Genero",
+      "description": "",
+      "metaSortKey": -940,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"\"\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_admin }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_g_fa",
+      "_type": "request",
+      "parentId": "f6",
+      "name": "Cadastrar como fã (403)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/Genero",
+      "description": "",
+      "metaSortKey": -939,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Rock\"\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_usuario }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_g_put",
+      "_type": "request",
+      "parentId": "f6",
+      "name": "Atualizar o gênero de teste (204)",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/Genero/{{ _.id_genero_teste }}",
+      "description": "",
+      "metaSortKey": -938,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Indie Pop (editado)\"\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_admin }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_g_del_vinc",
+      "_type": "request",
+      "parentId": "f6",
+      "name": "Excluir gênero com músicas (409)",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/Genero/1",
+      "description": "",
+      "metaSortKey": -937,
+      "headers": [],
+      "body": {},
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_admin }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_g_del",
+      "_type": "request",
+      "parentId": "f6",
+      "name": "Excluir o gênero de teste (204)",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/Genero/{{ _.id_genero_teste }}",
+      "description": "",
+      "metaSortKey": -936,
+      "headers": [],
+      "body": {},
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_admin }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "f7",
+      "_type": "request_group",
+      "parentId": "wrk_diarioroxo",
+      "name": "7. Comentários dos fãs",
+      "description": "",
+      "metaSortKey": -935
+    },
+    {
+      "_id": "r_c_lista",
+      "_type": "request",
+      "parentId": "f7",
+      "name": "Comentários da música 3 (200)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/Comentario/musica/3",
+      "description": "",
+      "metaSortKey": -934,
+      "headers": [],
+      "body": {},
+      "authentication": {},
+      "parameters": []
+    },
+    {
+      "_id": "r_c_sem",
+      "_type": "request",
+      "parentId": "f7",
+      "name": "Comentar sem login (401)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/Comentario",
+      "description": "",
+      "metaSortKey": -933,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"idMusica\": 3,\n  \"texto\": \"Minha música favorita!\"\n}"
+      },
+      "authentication": {},
+      "parameters": []
+    },
+    {
+      "_id": "r_c_post",
+      "_type": "request",
+      "parentId": "f7",
+      "name": "Fã comenta (201)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/Comentario",
+      "description": "Banco recém-criado: ID 1 (id_comentario).",
+      "metaSortKey": -932,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"idMusica\": 3,\n  \"texto\": \"Foi a primeira música dela que eu ouvi e nunca mais parei.\"\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_usuario }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_c_curto",
+      "_type": "request",
+      "parentId": "f7",
+      "name": "Comentário curto demais (400)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/Comentario",
+      "description": "",
+      "metaSortKey": -931,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"idMusica\": 3,\n  \"texto\": \"a\"\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_usuario }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_c_musica",
+      "_type": "request",
+      "parentId": "f7",
+      "name": "Comentar em música inexistente (400)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/Comentario",
+      "description": "",
+      "metaSortKey": -930,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"idMusica\": 9999,\n  \"texto\": \"Amei!\"\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_usuario }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_c_recentes",
+      "_type": "request",
+      "parentId": "f7",
+      "name": "Últimos comentários do site (200)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/Comentario/recentes?quantidade=5",
+      "description": "",
+      "metaSortKey": -929,
+      "headers": [],
+      "body": {},
+      "authentication": {},
+      "parameters": []
+    },
+    {
+      "_id": "r_c_put",
+      "_type": "request",
+      "parentId": "f7",
+      "name": "Autor edita o comentário (204)",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/Comentario/{{ _.id_comentario }}",
+      "description": "",
+      "metaSortKey": -928,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"texto\": \"Editado: foi a primeira música dela que eu ouvi.\"\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_usuario }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_c_put_admin",
+      "_type": "request",
+      "parentId": "f7",
+      "name": "Admin tenta editar comentário de outra pessoa (403)",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/Comentario/{{ _.id_comentario }}",
+      "description": "",
+      "metaSortKey": -927,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"texto\": \"Mudei o texto\"\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_admin }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_c_admin",
+      "_type": "request",
+      "parentId": "f7",
+      "name": "Admin também pode comentar (201)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/Comentario",
+      "description": "",
+      "metaSortKey": -926,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"idMusica\": 3,\n  \"texto\": \"Comentário do administrador para teste.\"\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_admin }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_c_del_admin",
+      "_type": "request",
+      "parentId": "f7",
+      "name": "Admin apaga comentário do fã - moderação (204)",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/Comentario/{{ _.id_comentario }}",
+      "description": "",
+      "metaSortKey": -925,
+      "headers": [],
+      "body": {},
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_admin }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_c_del404",
+      "_type": "request",
+      "parentId": "f7",
+      "name": "Apagar comentário inexistente (404)",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/Comentario/{{ _.id_comentario }}",
+      "description": "",
+      "metaSortKey": -924,
+      "headers": [],
+      "body": {},
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_admin }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "f8",
+      "_type": "request_group",
+      "parentId": "wrk_diarioroxo",
+      "name": "8. Sugestões (o admin aprova)",
+      "description": "O fã sugere; a música só entra no catálogo quando o administrador aprova.",
+      "metaSortKey": -923
+    },
+    {
+      "_id": "r_s_post1",
+      "_type": "request",
+      "parentId": "f8",
+      "name": "Fã sugere música (201) - será aprovada",
+      "method": "POST",
+      "url": "{{ _.base_url }}/Sugestao",
+      "description": "Banco recém-criado: ID 1.",
+      "metaSortKey": -922,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"titulo\": \"Sugestão de Teste A\",\n  \"idAlbum\": 4,\n  \"linkLetra\": null,\n  \"motivo\": \"Quero ela no Diário Roxo!\"\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_usuario }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_s_post2",
+      "_type": "request",
+      "parentId": "f8",
+      "name": "Fã sugere música (201) - será recusada",
+      "method": "POST",
+      "url": "{{ _.base_url }}/Sugestao",
+      "description": "ID 2.",
+      "metaSortKey": -921,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"titulo\": \"Sugestão de Teste B\",\n  \"idAlbum\": null,\n  \"linkLetra\": null,\n  \"motivo\": null\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_usuario }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_s_post3",
+      "_type": "request",
+      "parentId": "f8",
+      "name": "Fã sugere música (201) - será cancelada",
+      "method": "POST",
+      "url": "{{ _.base_url }}/Sugestao",
+      "description": "ID 3.",
+      "metaSortKey": -920,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"titulo\": \"Sugestão de Teste C\",\n  \"idAlbum\": 2,\n  \"linkLetra\": null,\n  \"motivo\": null\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_usuario }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_s_vazia",
+      "_type": "request",
+      "parentId": "f8",
+      "name": "Sugestão sem título (400)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/Sugestao",
+      "description": "",
+      "metaSortKey": -919,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"titulo\": \"\",\n  \"idAlbum\": null\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_usuario }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_s_album",
+      "_type": "request",
+      "parentId": "f8",
+      "name": "Sugestão com álbum inexistente (400)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/Sugestao",
+      "description": "",
+      "metaSortKey": -918,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"titulo\": \"X\",\n  \"idAlbum\": 999\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_usuario }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_s_sem",
+      "_type": "request",
+      "parentId": "f8",
+      "name": "Sugerir sem login (401)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/Sugestao",
+      "description": "",
+      "metaSortKey": -917,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"titulo\": \"X\"\n}"
+      },
+      "authentication": {},
+      "parameters": []
+    },
+    {
+      "_id": "r_s_minhas",
+      "_type": "request",
+      "parentId": "f8",
+      "name": "Minhas sugestões - fã (200)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/Sugestao/minhas",
+      "description": "",
+      "metaSortKey": -916,
+      "headers": [],
+      "body": {},
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_usuario }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_s_lista_fa",
+      "_type": "request",
+      "parentId": "f8",
+      "name": "Listar todas - fã (403)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/Sugestao",
+      "description": "",
+      "metaSortKey": -915,
+      "headers": [],
+      "body": {},
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_usuario }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_s_lista",
+      "_type": "request",
+      "parentId": "f8",
+      "name": "Listar pendentes - admin (200)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/Sugestao?status=Pendente",
+      "description": "",
+      "metaSortKey": -914,
+      "headers": [],
+      "body": {},
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_admin }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_s_status",
+      "_type": "request",
+      "parentId": "f8",
+      "name": "Status inválido (400)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/Sugestao?status=Talvez",
+      "description": "",
+      "metaSortKey": -913,
+      "headers": [],
+      "body": {},
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_admin }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_s_aprovar_fa",
+      "_type": "request",
+      "parentId": "f8",
+      "name": "Fã tenta aprovar (403)",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/Sugestao/{{ _.id_sugestao_aprovar }}/aprovar",
+      "description": "",
+      "metaSortKey": -912,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"titulo\": \"Sugestão de Teste A\",\n  \"idAlbum\": 4,\n  \"idGenero\": 1,\n  \"numeroFaixa\": 2,\n  \"dataLancamento\": \"2023-11-03\",\n  \"duracao\": 200,\n  \"imagemCapa\": null,\n  \"descricao\": \"Música de teste vinda de uma sugestão.\",\n  \"inicioRefrao\": null,\n  \"linkLetra\": null,\n  \"respostaAdmin\": \"Obrigada! Entrou no catálogo.\"\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_usuario }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_s_aprovar",
+      "_type": "request",
+      "parentId": "f8",
+      "name": "Admin aprova (200) - a música entra no catálogo",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/Sugestao/{{ _.id_sugestao_aprovar }}/aprovar",
+      "description": "Mesmos campos do cadastro de música + respostaAdmin. A resposta traz a música criada (banco recém-criado: ID 32 = id_musica_sugestao, porque a tentativa repetida da pasta 3 consome o 31; confira o idMusica na resposta).",
+      "metaSortKey": -911,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"titulo\": \"Sugestão de Teste A\",\n  \"idAlbum\": 4,\n  \"idGenero\": 1,\n  \"numeroFaixa\": 2,\n  \"dataLancamento\": \"2023-11-03\",\n  \"duracao\": 200,\n  \"imagemCapa\": null,\n  \"descricao\": \"Música de teste vinda de uma sugestão.\",\n  \"inicioRefrao\": null,\n  \"linkLetra\": null,\n  \"respostaAdmin\": \"Obrigada! Entrou no catálogo.\"\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_admin }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_s_aprovar_de_novo",
+      "_type": "request",
+      "parentId": "f8",
+      "name": "Aprovar de novo (400)",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/Sugestao/{{ _.id_sugestao_aprovar }}/aprovar",
+      "description": "",
+      "metaSortKey": -910,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"titulo\": \"Sugestão de Teste A\",\n  \"idAlbum\": 4,\n  \"idGenero\": 1,\n  \"numeroFaixa\": 2,\n  \"dataLancamento\": \"2023-11-03\",\n  \"duracao\": 200,\n  \"imagemCapa\": null,\n  \"descricao\": \"Música de teste vinda de uma sugestão.\",\n  \"inicioRefrao\": null,\n  \"linkLetra\": null,\n  \"respostaAdmin\": \"Obrigada! Entrou no catálogo.\"\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_admin }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_s_recusar_vazio",
+      "_type": "request",
+      "parentId": "f8",
+      "name": "Recusar sem resposta (400)",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/Sugestao/{{ _.id_sugestao_recusar }}/recusar",
+      "description": "",
+      "metaSortKey": -909,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"respostaAdmin\": \"\"\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_admin }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_s_recusar",
+      "_type": "request",
+      "parentId": "f8",
+      "name": "Admin recusa com resposta (204)",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/Sugestao/{{ _.id_sugestao_recusar }}/recusar",
+      "description": "",
+      "metaSortKey": -908,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"respostaAdmin\": \"Não encontramos essa música na discografia oficial.\"\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_admin }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_s_cancelar",
+      "_type": "request",
+      "parentId": "f8",
+      "name": "Fã cancela a própria sugestão pendente (204)",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/Sugestao/{{ _.id_sugestao_cancelar }}",
+      "description": "",
+      "metaSortKey": -907,
+      "headers": [],
+      "body": {},
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_usuario }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_s_cancelar_resp",
+      "_type": "request",
+      "parentId": "f8",
+      "name": "Fã tenta apagar sugestão já respondida (403)",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/Sugestao/{{ _.id_sugestao_recusar }}",
+      "description": "",
+      "metaSortKey": -906,
+      "headers": [],
+      "body": {},
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_usuario }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_s_minhas2",
+      "_type": "request",
+      "parentId": "f8",
+      "name": "Minhas sugestões com as respostas (200)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/Sugestao/minhas",
+      "description": "",
+      "metaSortKey": -905,
+      "headers": [],
+      "body": {},
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_usuario }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_s_limpar",
+      "_type": "request",
+      "parentId": "f8",
+      "name": "Excluir a música de teste criada pela aprovação (204)",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/Musica/{{ _.id_musica_sugestao }}",
+      "description": "Deixa o catálogo só com as músicas reais.",
+      "metaSortKey": -904,
+      "headers": [],
+      "body": {},
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_admin }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "f9",
+      "_type": "request_group",
+      "parentId": "wrk_diarioroxo",
+      "name": "9. Usuários e permissões",
+      "description": "",
+      "metaSortKey": -903
+    },
+    {
+      "_id": "r_u_lista",
+      "_type": "request",
+      "parentId": "f9",
+      "name": "Listar usuários - admin (200)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/Usuario",
+      "description": "",
+      "metaSortKey": -902,
+      "headers": [],
+      "body": {},
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_admin }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_u_lista_fa",
+      "_type": "request",
+      "parentId": "f9",
+      "name": "Listar usuários - fã (403)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/Usuario",
+      "description": "",
+      "metaSortKey": -901,
+      "headers": [],
+      "body": {},
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_usuario }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_u_outro",
+      "_type": "request",
+      "parentId": "f9",
+      "name": "Fã consultando outro usuário (403)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/Usuario/1",
+      "description": "",
+      "metaSortKey": -900,
+      "headers": [],
+      "body": {},
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_usuario }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_u_proprio",
+      "_type": "request",
+      "parentId": "f9",
+      "name": "Fã consultando a si mesma (200)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/Usuario/{{ _.id_usuario_comum }}",
+      "description": "",
+      "metaSortKey": -899,
+      "headers": [],
+      "body": {},
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_usuario }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_u_edit",
+      "_type": "request",
+      "parentId": "f9",
+      "name": "Fã edita o próprio nome (204)",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/Usuario/{{ _.id_usuario_comum }}",
+      "description": "",
+      "metaSortKey": -898,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Fã Roxa (editado)\",\n  \"email\": \"fa@diarioroxo.com\"\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_usuario }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_u_virar_admin",
+      "_type": "request",
+      "parentId": "f9",
+      "name": "Fã tenta virar administradora (403)",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/Usuario/{{ _.id_usuario_comum }}",
+      "description": "",
+      "metaSortKey": -897,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Fã Roxa\",\n  \"email\": \"fa@diarioroxo.com\",\n  \"tipoUsuario\": \"Admin\"\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_usuario }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_u_edit_outro",
+      "_type": "request",
+      "parentId": "f9",
+      "name": "Fã tenta editar outro usuário (403)",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/Usuario/1",
+      "description": "",
+      "metaSortKey": -896,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Hacker\",\n  \"email\": \"admin@diarioroxo.com\"\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_usuario }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_u_novo_admin",
+      "_type": "request",
+      "parentId": "f9",
+      "name": "Admin cria outro administrador (201)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/Usuario",
+      "description": "",
+      "metaSortKey": -895,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Segundo Admin\",\n  \"email\": \"admin2@diarioroxo.com\",\n  \"senha\": \"Admin@2026\",\n  \"tipoUsuario\": \"Admin\"\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_admin }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_u_del_si",
+      "_type": "request",
+      "parentId": "f9",
+      "name": "Admin tenta desativar a si mesmo (400)",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/Usuario/1",
+      "description": "",
+      "metaSortKey": -894,
+      "headers": [],
+      "body": {},
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_admin }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_u_del_fa",
+      "_type": "request",
+      "parentId": "f9",
+      "name": "Fã tenta desativar alguém (403)",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/Usuario/1",
+      "description": "",
+      "metaSortKey": -893,
+      "headers": [],
+      "body": {},
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_usuario }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_u_del",
+      "_type": "request",
+      "parentId": "f9",
+      "name": "Admin desativa a fã - trigger de soft delete (204)",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/Usuario/{{ _.id_usuario_comum }}",
+      "description": "",
+      "metaSortKey": -892,
+      "headers": [],
+      "body": {},
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_admin }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_u_login_des",
+      "_type": "request",
+      "parentId": "f9",
+      "name": "Login da conta desativada (401)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/Login",
+      "description": "",
+      "metaSortKey": -891,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"email\": \"fa@diarioroxo.com\",\n  \"senha\": \"Teste@2026\"\n}"
+      },
+      "authentication": {},
+      "parameters": []
+    },
+    {
+      "_id": "r_u_reativar",
+      "_type": "request",
+      "parentId": "f9",
+      "name": "Admin reativa a fã (204)",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/Usuario/{{ _.id_usuario_comum }}",
+      "description": "",
+      "metaSortKey": -890,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Fã Roxa\",\n  \"email\": \"fa@diarioroxo.com\",\n  \"tipoUsuario\": \"Usuario\",\n  \"ativo\": true\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_admin }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "f10",
+      "_type": "request_group",
+      "parentId": "wrk_diarioroxo",
+      "name": "10. Painel do administrador",
+      "description": "",
+      "metaSortKey": -889
+    },
+    {
+      "_id": "r_d_admin",
+      "_type": "request",
+      "parentId": "f10",
+      "name": "Números do painel - admin (200)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/Dashboard",
+      "description": "",
+      "metaSortKey": -888,
+      "headers": [],
+      "body": {},
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_admin }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    },
+    {
+      "_id": "r_d_fa",
+      "_type": "request",
+      "parentId": "f10",
+      "name": "Números do painel - fã (403)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/Dashboard",
+      "description": "",
+      "metaSortKey": -887,
+      "headers": [],
+      "body": {},
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_usuario }}",
+        "prefix": "Bearer"
+      },
+      "parameters": []
+    }
+  ]
+}

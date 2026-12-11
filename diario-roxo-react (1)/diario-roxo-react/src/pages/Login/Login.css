@@ -1,0 +1,91 @@
+.area-login {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.lado-ilustracao {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    overflow: hidden;
+    background:
+        repeating-linear-gradient(to bottom, transparent 0, transparent 37px, var(--linha) 37px, var(--linha) 38px),
+        var(--lilas);
+    border-right: 2px dashed var(--lavanda);
+}
+
+/* margem vermelha do caderno */
+.lado-ilustracao::before {
+    content: "";
+    position: absolute;
+    left: 70px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--rosa);
+    opacity: .5;
+}
+
+.lado-ilustracao .nota-mao {
+    position: absolute;
+    top: 48px;
+    left: 100px;
+    font-family: var(--fonte-mao);
+    font-size: 2.6rem;
+    color: var(--roxo);
+    transform: rotate(-4deg);
+}
+
+.ilustracao-olivia {
+    position: relative;
+    width: min(440px, 80%);
+    margin-top: 120px;
+}
+
+.lado-ilustracao .fita {
+    position: absolute;
+    width: 120px;
+    height: 32px;
+    background: rgba(228, 141, 180, .45);
+}
+
+.lado-ilustracao .fita-1 { top: 150px; right: 18%; transform: rotate(18deg); }
+.lado-ilustracao .fita-2 { bottom: 70px; left: 14%; transform: rotate(-12deg); background: rgba(201, 182, 228, .7); }
+
+.conteudo-login {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 18px;
+    padding: 60px clamp(30px, 8vw, 110px);
+    max-width: 640px;
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--fonte-titulo);
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--roxo-escuro);
+}
+
+.marca img { width: 52px; }
+.marca em { font-style: normal; color: var(--roxo); }
+
+.descricao { color: var(--tinta-suave); font-size: 1.05rem; }
+
+.conteudo-login form { display: flex; flex-direction: column; gap: 14px; }
+
+.mensagem-cadastro { color: var(--tinta-suave); }
+.mensagem-cadastro a { font-weight: 600; }
+
+@media (max-width: 860px) {
+    .area-login { grid-template-columns: 1fr; }
+    .lado-ilustracao { height: 300px; border-right: none; border-bottom: 2px dashed var(--lavanda); }
+    .ilustracao-olivia { width: 200px; margin-top: 60px; }
+    .lado-ilustracao .nota-mao { top: 24px; left: 90px; font-size: 2rem; }
+}

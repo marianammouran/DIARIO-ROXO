@@ -1,0 +1,12 @@
+.grade-generos {
+    display: grid;
+    grid-template-columns: minmax(280px, 380px) 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.grade-generos h2 { margin-bottom: 12px; }
+
+@media (max-width: 860px) {
+    .grade-generos { grid-template-columns: 1fr; }
+}
